@@ -57,7 +57,7 @@ button,input{font:inherit;color:inherit}
 .pregunta{background:var(--papel);border:1.5px solid var(--tinta);padding:10px 14px;font-size:17px;transform:rotate(-.6deg);margin:0}
 .quieta{color:var(--masa);font-size:14px;font-style:italic;margin:0;text-align:center}
 .hoja{width:min(92vw,460px);background:var(--papel);border:1.5px solid var(--tinta);padding:24px 22px 18px;position:relative;transform:rotate(.8deg);display:grid;gap:12px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.hoja h2{font-family:var(--letra);font-weight:normal;text-transform:uppercase;font-size:34px;line-height:1;margin:0;letter-spacing:.03em}
+.hoja h2{font-family:var(--letra);font-weight:normal;text-transform:uppercase;font-size:44px;line-height:1;margin:0;letter-spacing:.03em}
 .hoja p{margin:0}
 .tenue{color:var(--lapiz);font-size:14px}
 .fila{display:flex;gap:8px;flex-wrap:wrap}
@@ -69,8 +69,10 @@ button,input{font:inherit;color:inherit}
 .acc{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .error{color:var(--tomate);font-size:14px;margin:0;min-height:1em}
 .firma{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-.firma img{width:64px}
-.firma span{font-size:11px;letter-spacing:.14em}
+.firma span{font-family:var(--letra);text-transform:uppercase;font-size:26px;letter-spacing:.03em}
+.nota{font-family:var(--texto);color:var(--masa);margin:0;max-width:min(92vw,560px);text-align:center;font-size:clamp(15px,2.1vw,18px);line-height:1.55;letter-spacing:.02em}
+.nota.guia{color:rgba(238,223,209,.72);font-size:clamp(14px,1.9vw,16px)}
+.cabeza{flex-direction:column;gap:8px}
 .volver{color:var(--masa);font-family:var(--letra);text-transform:uppercase;font-size:28px;text-decoration:none;justify-self:start;letter-spacing:.03em}
 
 /* 14 nov: sin borde blanco; mazo y carta en el mismo lugar y del mismo tamaño */
@@ -90,28 +92,63 @@ button,input{font:inherit;color:inherit}
 .guardar:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:6px 7px 0 #000}
 .guardar:disabled{opacity:.7}
 @media (prefers-reduced-motion:reduce){.carta .dentro,.mazo span{transition:none;animation:none!important}}
+
+/* 24 nov: pregunta en letra blanca sin fondo; guardar un poco mas grande */
+.pregunta{background:none;border:none;transform:none;color:var(--masa);font-size:18px;padding:0;text-align:center}
+.guardar span{font-size:32px}
+.guardar small{font-size:16px}
+/* 24 nov: el oraculo en tres momentos (inicio, pasando, carta lista) */
+.pila .num{color:var(--masa);opacity:.75;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:1.5em}
+.der{display:grid;gap:18px;justify-items:center;width:min(92vw,460px)}
+.der .pregunta{font-size:clamp(16px,1.9vw,21px);line-height:1.4;font-style:italic}
+.palabra{opacity:0;animation:palabra 1.8s cubic-bezier(.45,0,.35,1) forwards}
+@keyframes palabra{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.palabra{animation:none;opacity:1}}
+.der .guardar{justify-self:center}
+.pasando .cabeza{display:none}
+.aparece{animation:aparece .7s ease both}
+@keyframes aparece{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+.sube{animation-name:sube;animation-timing-function:cubic-bezier(.45,0,.35,1);animation-fill-mode:both}
+@keyframes sube{from{translate:0 14px}to{translate:0 0}}
+@media (min-width:820px){
+  .sala{height:100vh;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);row-gap:0;align-items:center;justify-items:center;max-width:1240px;margin:0 auto;padding-block:28px 28px}
+  .sala>.volver{grid-column:1/-1;justify-self:start}
+  .cabeza{grid-column:1;grid-row:2;align-items:flex-start;max-width:none;justify-self:start}
+  .nota{text-align:left;max-width:34ch}
+  .pila{grid-column:2;grid-row:2;width:min(38vw,calc((100vh - 170px)*.7),500px)}
+  .inicio .cabeza{justify-self:end;width:auto;max-width:34ch}
+  .inicio .pila{justify-self:start}
+  .pasando .pila{grid-column:1/-1}
+  .lista .pila{grid-column:1}
+  .der{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:flex-start;gap:18px;width:100%;max-width:460px;justify-self:start;max-height:calc(100vh - 100px)}
+  .der>*{flex:none}
+  .der #mensaje p{font-size:14.5px;line-height:1.45}
+  .der .pregunta{text-align:left}
+  .der .guardar{justify-self:start}
+  .der .hoja{width:100%;flex:0 1 auto;min-height:0;max-height:none;overflow:auto}
+  .inicio .der{display:none}
+}
+@media (prefers-reduced-motion:reduce){.aparece{animation:none}}
+
 </style>
 </head><body>
 <canvas id="cielo" aria-hidden="true"></canvas>
-<main class="sala">
+<main class="sala inicio" id="sala">
   <a class="volver" href="https://cruda.eu">Cruda</a>
   <div class="cabeza">
-  <div class="tira"><span class="cinta i"></span><span class="cinta d"></span><h1>El oraculo fotografico</h1><p>Para cuando necesitás un mensaje del más allá.</p></div>
-  <p class="ayuda" id="ayuda">pensa una pregunta · toca el mazo</p>
+  <p class="nota" id="titulo">El oráculo fotográfico. Para cuando necesitás un mensaje del más allá.</p>
+  <p class="nota guia" id="ayuda">Pensá una pregunta y tocá el mazo.</p>
+  <p class="quieta" id="quieta" hidden>Antes de leer nada más, quedate un rato con la imagen.</p>
   </div>
-  <div class="zona">
-    <div class="pila">
-      <button class="mazo" id="mazo" type="button" aria-label="Sacar una carta"><span></span><span></span><span></span></button>
-      <div class="carta" id="carta" hidden role="button" tabindex="0" aria-label="Parar en esta carta">
-        <div class="dentro"><div class="cara"><img id="carta-img" alt=""></div><div class="dorso"></div></div>
-      </div>
-      <div class="debajo">
-        <span class="num tenue" id="num"></span>
-        <p class="pregunta" id="pregunta" hidden></p>
-        <p class="quieta" id="quieta" hidden>Antes de leer nada más, quedate un rato con la imagen.</p>
-        <button class="guardar" id="guardar" type="button" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Guarda tu carta<small>y compartila en tus historias</small></span></button>
-      </div>
+  <div class="pila" id="pila">
+    <button class="mazo" id="mazo" type="button" aria-label="Sacar una carta"><span></span><span></span><span></span></button>
+    <div class="carta" id="carta" hidden role="button" tabindex="0" aria-label="Parar en esta carta">
+      <div class="dentro"><div class="cara"><img id="carta-img" alt=""></div><div class="dorso"></div></div>
     </div>
+    <span class="num" id="num"></span>
+  </div>
+  <div class="der" id="der">
+    <p class="pregunta" id="pregunta" hidden></p>
     <div class="hoja" id="pedir" hidden><span class="cinta i"></span>
       <h2>El mensaje de esta carta</h2>
       <p>Cada carta tiene un texto que la acompaña. Dejame tu correo y te lo muestro acá; desde ese momento sos parte de CRUDA.</p>
@@ -124,9 +161,10 @@ button,input{font:inherit;color:inherit}
     <div class="hoja" id="leer" hidden><span class="cinta i"></span>
       <h2>El mensaje de esta carta</h2>
       <div id="mensaje" style="display:grid;gap:12px"></div>
-      <div class="acc"><button class="boton" id="otra" type="button">Sacar otra</button><button class="link" id="volver" type="button">Volver al mazo</button></div>
-      <div class="firma"><img src="osa.png" alt="CRUDA"><span>CRUDA</span></div>
+      <div class="acc"><button class="boton" id="otra" type="button" hidden>Sacar otra</button><button class="link" id="volver" type="button">Volver al mazo</button></div>
+      <div class="firma"><span>CRUDA</span></div>
     </div>
+    <button class="guardar" id="guardar" type="button" hidden><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>Guarda tu carta<small>y compartila en tus historias</small></span></button>
   </div>
 </main>
 <script>
@@ -205,19 +243,40 @@ void main(){
   var reloj=null,pos=0,orden=[];
   for(var k=1;k<=21;k++){var pre=new Image();pre.src="cartas/"+String(k).padStart(2,"0")+".jpg"}
   function poner(n){$("carta-img").src="cartas/"+String(n).padStart(2,"0")+".jpg"}
+  var relojes=[];
+  function luego(f,ms){relojes.push(setTimeout(f,ms))}
+  function limpiar(){relojes.forEach(clearTimeout);relojes=[];["pregunta","pedir","leer","guardar"].forEach(function(i){$(i).classList.remove("aparece","sube")})}
+  function sala(e){var s=$("sala");s.classList.remove("inicio","pasando","lista");s.classList.add(e)}
+  function mostrar(i){var el=$(i);el.classList.remove("aparece");void el.offsetWidth;el.hidden=false;el.classList.add("aparece")}
+  function mover(cambio){
+    var p=$("pila"),a=p.getBoundingClientRect();cambio();var b=p.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches||(!dx&&!dy))return;
+    p.style.transition="none";p.style.transform="translate("+dx+"px,"+dy+"px)";void p.offsetWidth;
+    p.style.transition="transform .9s cubic-bezier(.3,.7,.2,1)";p.style.transform="";
+    setTimeout(function(){p.style.transition=""},950);
+  }
+  function hoy(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+  function cartaDeHoy(){try{var g=JSON.parse(localStorage.getItem("cruda-carta-dia")||"null");return g&&g.d===hoy()?g.n:0}catch(e){return 0}}
   function empezar(){
+    limpiar();
+    var yaHoy=cartaDeHoy();
+    if(yaHoy){sala("pasando");var c0=$("carta");c0.hidden=false;c0.classList.add("pasando");c0.classList.add("vuelta");$("mazo").hidden=true;orden=[yaHoy];pos=0;estado="pasando";poner(yaHoy);parar();$("num").textContent="tu carta de hoy · mañana podés sacar otra";return}
     estado="pasando";orden=[];for(var k=1;k<=21;k++)orden.push(k);orden.sort(function(){return Math.random()-.5});pos=0;
-    var c=$("carta");c.hidden=false;c.classList.add("pasando");c.classList.add("vuelta");$("num").textContent="";
+    sala("pasando");var c=$("carta");c.hidden=false;c.classList.add("pasando");c.classList.add("vuelta");$("num").textContent="tocá la foto cuando sientas que es el momento";
     $("mazo").hidden=true;$("pregunta").hidden=true;$("quieta").hidden=true;$("guardar").hidden=true;$("pedir").hidden=true;$("leer").hidden=true;
-    $("ayuda").textContent="cuando sientas que es el momento, toca la foto";
+    $("ayuda").textContent="Cuando sientas que es el momento, tocá la foto.";
     reloj=setInterval(function(){pos=(pos+1)%21;poner(orden[pos])},130);poner(orden[0]);
   }
   function parar(){
     if(estado!=="pasando")return;clearInterval(reloj);estado="quieto";
-    var n=orden[pos];actual=n;poner(n);var c=$("carta");c.classList.remove("pasando");
-    $("num").textContent="carta "+n+" de 21";$("pregunta").textContent=C[n].p;$("pregunta").hidden=false;$("quieta").hidden=false;$("guardar").hidden=false;$("ayuda").hidden=true;
+    var n=orden[pos];actual=n;poner(n);try{localStorage.setItem("cruda-carta-dia",JSON.stringify({d:hoy(),n:n}))}catch(e){}var c=$("carta");c.classList.remove("pasando");
+    $("num").textContent="carta "+n+" de 21";$("titulo").hidden=true;$("ayuda").hidden=true;
     var m=$("mensaje");m.innerHTML="";C[n].m.forEach(function(t){var p=document.createElement("p");p.textContent=t;m.appendChild(p)});
-    setTimeout(function(){(miembro?$("leer"):$("pedir")).hidden=false},1800);
+    mover(function(){sala("lista")});
+    var pal=C[n].p.split(" "),paso=300,dur=(pal.length-1)*paso+1800,fin=1000+dur+500;
+    luego(function(){var q=$("pregunta");q.innerHTML="";pal.forEach(function(w,i){var sp=document.createElement("span");sp.className="palabra";sp.style.animationDelay=(i*paso)+"ms";sp.textContent=w;q.appendChild(sp);q.appendChild(document.createTextNode(" "))});q.style.animationDuration=dur+"ms";q.classList.remove("sube");void q.offsetWidth;q.classList.add("sube");q.hidden=false},1000);
+    luego(function(){mostrar(miembro?"leer":"pedir")},fin);
+    if(miembro)luego(function(){mostrar("guardar")},fin+800);
   }
   function envolver(ctx,txt,max){var ps=txt.split(" "),ls=[],l="";ps.forEach(function(w){var t=l?l+" "+w:w;if(ctx.measureText(t).width>max&&l){ls.push(l);l=w}else l=t});if(l)ls.push(l);return ls}
   function cargar(src){return new Promise(function(ok,mal){var i=new Image();i.onload=function(){ok(i)};i.onerror=mal;i.src=src})}
@@ -225,8 +284,8 @@ void main(){
   $("guardar").addEventListener("click",function(){
     var b=this,eti=b.querySelector("span"),antes=eti.innerHTML;b.disabled=true;eti.textContent="Preparando…";
     var W=1080,H=1920,FH=1330,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
-    Promise.all([cargar($("carta-img").src),cargar(document.querySelector(".firma img").src),document.fonts.load('40px "Courier Prime"'),document.fonts.load('bold 40px "Courier Prime"')]).then(function(r){
-      var foto=r[0],ojos=tenir(r[1],"#EEDFD1");
+    Promise.all([cargar($("carta-img").src),document.fonts.load('40px Cruda'),document.fonts.load('40px "Courier Prime"'),document.fonts.load('bold 40px "Courier Prime"')]).then(function(r){
+      var foto=r[0];
       x.fillStyle="#0b0b0b";x.fillRect(0,0,W,H);
       var k=Math.max(W/foto.width,FH/foto.height),fw=foto.width*k,fh=foto.height*k;
       x.save();x.beginPath();x.rect(0,0,W,FH);x.clip();x.drawImage(foto,(W-fw)/2,(FH-fh)/2,fw,fh);x.restore();
@@ -237,7 +296,7 @@ void main(){
       if(ls.length>3){x.font='bold 50px "Courier Prime", monospace';ls=envolver(x,C[actual].p,W-180);lh=62}
       var y=FH+150;ls.slice(0,4).forEach(function(l){x.fillText(l,90,y);y+=lh});
       x.fillStyle="rgba(238,223,209,.7)";x.font='32px "Courier Prime", monospace';x.fillText("cruda.eu/oraculo",90,H-145);
-      var ow=150,oh=ow*ojos.height/ojos.width;x.drawImage(ojos,W-90-ow,H-74-oh,ow,oh);
+      x.fillStyle="#EEDFD1";x.font='64px Cruda, "Courier Prime", monospace';x.textAlign="right";x.textBaseline="alphabetic";x.fillText("CRUDA",W-90,H-100);x.textAlign="left";
       cv.toBlob(function(blob){
         var f=new File([blob],"mi-carta-cruda.png",{type:"image/png"});
         if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Mi carta",text:"cruda.eu/oraculo"}).catch(function(){})}
@@ -249,7 +308,7 @@ void main(){
   $("mazo").addEventListener("click",empezar);
   $("carta").addEventListener("click",parar);
   $("carta").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();parar()}});
-  function volver(){clearInterval(reloj);estado="quieto";$("num").textContent="";$("pregunta").hidden=true;$("quieta").hidden=true;$("guardar").hidden=true;$("carta").hidden=true;$("pedir").hidden=true;$("leer").hidden=true;$("mazo").hidden=false;$("ayuda").hidden=false;$("ayuda").textContent="pensa una pregunta · toca el mazo";window.scrollTo(0,0)}
+  function volver(){limpiar();sala("inicio");clearInterval(reloj);estado="quieto";$("num").textContent="";$("pregunta").hidden=true;$("quieta").hidden=true;$("guardar").hidden=true;$("carta").hidden=true;$("pedir").hidden=true;$("leer").hidden=true;$("mazo").hidden=false;$("ayuda").hidden=false;$("titulo").hidden=false;$("ayuda").textContent="Pensá una pregunta y tocá el mazo.";window.scrollTo(0,0)}
   $("otra").addEventListener("click",volver);$("volver").addEventListener("click",volver);
   $("form").addEventListener("submit",function(e){
     e.preventDefault();var mail=$("email").value.trim();
@@ -259,7 +318,7 @@ void main(){
     if(KIT_FORM.indexOf("http")===0){var d=new URLSearchParams();d.append("email_address",mail);d.append("fields[carta]",String(actual));
       fetch(KIT_FORM,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:d.toString()}).catch(function(){})}
     miembro=true;try{localStorage.setItem("cruda-miembro","1")}catch(e){}
-    $("pedir").hidden=true;$("leer").hidden=false;
+    $("pedir").hidden=true;mostrar("leer");luego(function(){mostrar("guardar")},800);
   });
 })();
 </script>
