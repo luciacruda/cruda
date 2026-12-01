@@ -101,6 +101,9 @@
     text-transform:uppercase; color:var(--margen); margin:14px 0 0;
   }
 
+  .ritual{ background:var(--surface); padding:30px 28px 28px; margin:44px 0 0; border-left:3px solid var(--margen); border-radius:2px; }
+  .ritual h2{ margin-top:0; padding-top:0; border-top:0; }
+  .ritual p{ margin-bottom:0; }
   .eleccion{ background:var(--surface); padding:30px 28px 28px; margin:56px 0 0; border-radius:2px; }
   .eleccion h2{ margin:0 0 6px; padding:0; border:0; }
   .eleccion p{ margin:0 0 16px; color:var(--ink-soft); font-size:17px; }
@@ -182,6 +185,11 @@
     <p class="entradilla" data-t="entradilla">Nos encontramos a escribir, acompañadas de un té o un café, y a conversar sobre lo que nos atraviesa cuando nos convertimos en madres.</p>
   </header>
 
+  <section class="ritual">
+    <h2 data-t="h2ritual">Esta vez, un ritual de cierre de año</h2>
+    <p data-t="pritual" data-html>El tercer encuentro es especial: lo dedicamos a cerrar el año con el <em>Ritual desde adentro</em>, una práctica que mezcla escritura y fotografía para mirar lo vivido y despedirlo. No hace falta ningún conocimiento previo, ni de escritura ni de fotografía. Es el sábado 19 de diciembre, de 11:00 a 12:30.</p>
+  </section>
+
 
   <h3 data-t="q1">¿Por qué la escritura?</h3>
   <p data-t="r1">Porque es un medio común a todas, en mayor o menor medida, y porque basta con papel y lápiz. Es también una herramienta de introspección muy potente, y permite hacer registro: algo que perdura en el tiempo y que, con la distancia, podemos volver a leer para entendernos más, o mejor.</p>
@@ -200,9 +208,9 @@
 
   <h2 data-t="h2practico">Lo práctico</h2>
   <dl>
-    <dt data-t="dtCuando">Cuándo</dt><dd data-t="ddCuando">Por votar en el grupo de WhatsApp.</dd>
-    <dt data-t="dtDonde">Dónde</dt><dd data-t="ddDonde" data-html><a href="https://maps.app.goo.gl/km5MiHNQM2udTwss7" target="_blank" rel="noopener">Bar Tassa Màgica</a>, Tortosa. Es donde fue el primero. Si cambia, se avisa en el grupo.</dd>
-    <dt data-t="dtDura">Cuánto dura</dt><dd data-t="ddDura">Entre 60 y 75 minutos.</dd>
+    <dt data-t="dtCuando">Cuándo</dt><dd data-t="ddCuando">Sábado 19 de diciembre, de 11:00 a 12:30.</dd>
+    <dt data-t="dtDonde">Dónde</dt><dd data-t="ddDonde" data-html>En Tortosa. El lugar se avisa en el grupo de WhatsApp.</dd>
+    <dt data-t="dtDura">Cuánto dura</dt><dd data-t="ddDura">Hora y media.</dd>
     <dt data-t="dtCuesta">Cuánto cuesta</dt><dd data-t="ddCuesta">Nada. Cada quien paga su consumición.</dd>
     <dt data-t="dtTraer">Qué traer</dt><dd data-t="ddTraer">Un cuaderno y algo para escribir.</dd>
     <dt data-t="dtHijos">Hijos</dt><dd data-t="ddHijos">El lugar es apto para venir con ellos, si hace falta.</dd>
@@ -211,7 +219,7 @@
 
   <section class="eleccion" id="votar">
     <h2 data-t="h2fechas">La fecha</h2>
-    <p id="pfechas" data-t="pfechas">Estamos convocando el tercer encuentro. La fecha se vota en el grupo de WhatsApp: entra y marca los días que te vayan bien.</p>
+    <p id="pfechas" data-t="pfechas">El tercer encuentro es el sábado 19 de diciembre, de 11:00 a 12:30. En el grupo de WhatsApp está toda la información: el lugar y lo que haga falta saber antes de venir.</p>
     <ul class="fechas" id="fechas" hidden>
       <li data-k="d1"><span class="dia" data-t="d1">miércoles 7/10</span> <span class="hora">11:30</span></li>
       <li data-k="d2"><span class="dia" data-t="d2">jueves 8/10</span> <span class="hora">18:00</span></li>
@@ -268,15 +276,17 @@ const T = {
   p2:"Aquest espai té un ritme calmat i respectuós amb els desitjos i les necessitats de cadascú, i el mètode és simple: ens trobem, triem un tema, que proposarem de maneres diferents perquè cadascú trobi el seu punt de partida inspirador, i escrivim acompanyades d'un te, un cafè, una copa de vi o el que abelleixi. Com a tancament de la trobada qui vulgui podrà compartir allò escrit, una part o tot, encara que no és obligatori, només una possibilitat: no s'opinarà sobre cap text, només s'aplaudirà en acabar cada lectura, i tot el que es parli o es llegeixi aquí serà privat i confidencial.",
   p3:"És una proposta horitzontal, no un taller ni un grup terapèutic, una iniciativa per fer xarxa materna compartint l'escriptura i el seu poder expressiu, creatiu i terapèutic, i no cal haver escrit mai per venir.",
   h2practico:"La part pràctica",
-  dtCuando:"Quan", ddCuando:"Per votar al grup de WhatsApp.",
-  dtDonde:"On", ddDonde:BAR+" És on va ser la primera. Si canvia, s'avisa al grup.",
-  dtDura:"Quant dura", ddDura:"Entre 60 i 75 minuts.",
+  dtCuando:"Quan", ddCuando:"Dissabte 19 de desembre, d'11:00 a 12:30.",
+  h2ritual:"Aquesta vegada, un ritual de tancament d'any",
+  pritual:"La tercera trobada és especial: la dediquem a tancar l'any amb el <em>Ritual desde adentro</em>, una pràctica que barreja escriptura i fotografia per mirar el que hem viscut i acomiadar-ho. No cal cap coneixement previ, ni d'escriptura ni de fotografia. És el dissabte 19 de desembre, d'11:00 a 12:30.",
+  dtDonde:"On", ddDonde:"A Tortosa. El lloc s'avisa al grup de WhatsApp.",
+  dtDura:"Quant dura", ddDura:"Una hora i mitja.",
   dtCuesta:"Quant costa", ddCuesta:"Res. Cadascú es paga la consumició.",
   dtTraer:"Què portar", ddTraer:"Una llibreta i alguna cosa per escriure.",
   dtHijos:"Fills", ddHijos:"L'espai és apte per venir amb ells, si cal.",
   dtLenguas:"Llengües", ddLenguas:"S'escriu i es llegeix en català, castellà o anglès.",
   h2fechas:"La data",
-  pfechas:"Estem convocant la tercera trobada. La data es vota al grup de WhatsApp: entra-hi i marca els dies que et vagin bé.",
+  pfechas:"La tercera trobada és el dissabte 19 de desembre, d'11:00 a 12:30. Al grup de WhatsApp hi ha tota la informació: el lloc i el que calgui saber abans de venir.",
   d5:"dimecres 14/10", h5:"17:30 a 18:30",
   d1:"dimecres 7/10", d2:"dijous 8/10", d3:"dimecres 14/10", d4:"dijous 15/10",
   pgrupo:"Al grup de WhatsApp és on aviso de la data i el lloc, i on es comparteix el que sorgeixi. Es pot ser només llegint, sense contestar mai.",
@@ -306,15 +316,17 @@ const T = {
   p2:"Este espacio tiene un ritmo calmo y respetuoso con los deseos y necesidades de cada quien, y el método es simple: nos encontramos, elegimos un tema, que propondremos de diferentes formas para que cada quien encuentre su punto de partida inspirador, y escribimos acompañadas de un té, un café, una copa de vino o lo que apetezca. Como cierre del encuentro quien quiera podrá compartir lo escrito, parte o todo ello, aunque no es obligatorio, solo una posibilidad: no se opinará sobre ningún texto, solo se aplaudirá al acabar cada lectura, y todo lo que se hable o se lea aquí será privado y confidencial.",
   p3:"Es una propuesta horizontal, no un taller ni un grupo terapéutico, una iniciativa para hacer red materna compartiendo la escritura y su poder expresivo, creativo y terapéutico, y no hace falta haber escrito nunca para venir.",
   h2practico:"Lo práctico",
-  dtCuando:"Cuándo", ddCuando:"Por votar en el grupo de WhatsApp.",
-  dtDonde:"Dónde", ddDonde:BAR+" Es donde fue el primero. Si cambia, se avisa en el grupo.",
-  dtDura:"Cuánto dura", ddDura:"Entre 60 y 75 minutos.",
+  dtCuando:"Cuándo", ddCuando:"Sábado 19 de diciembre, de 11:00 a 12:30.",
+  h2ritual:"Esta vez, un ritual de cierre de año",
+  pritual:"El tercer encuentro es especial: lo dedicamos a cerrar el año con el <em>Ritual desde adentro</em>, una práctica que mezcla escritura y fotografía para mirar lo vivido y despedirlo. No hace falta ningún conocimiento previo, ni de escritura ni de fotografía. Es el sábado 19 de diciembre, de 11:00 a 12:30.",
+  dtDonde:"Dónde", ddDonde:"En Tortosa. El lugar se avisa en el grupo de WhatsApp.",
+  dtDura:"Cuánto dura", ddDura:"Hora y media.",
   dtCuesta:"Cuánto cuesta", ddCuesta:"Nada. Cada quien paga su consumición.",
   dtTraer:"Qué traer", ddTraer:"Un cuaderno y algo para escribir.",
   dtHijos:"Hijos", ddHijos:"El lugar es apto para venir con ellos, si hace falta.",
   dtLenguas:"Lenguas", ddLenguas:"Se escribe y se lee en català, castellano o inglés.",
   h2fechas:"La fecha",
-  pfechas:"Estamos convocando el tercer encuentro. La fecha se vota en el grupo de WhatsApp: entra y marca los días que te vayan bien.",
+  pfechas:"El tercer encuentro es el sábado 19 de diciembre, de 11:00 a 12:30. En el grupo de WhatsApp está toda la información: el lugar y lo que haga falta saber antes de venir.",
   d5:"miércoles 14/10", h5:"17:30 a 18:30",
   d1:"miércoles 7/10", d2:"jueves 8/10", d3:"miércoles 14/10", d4:"jueves 15/10",
   pgrupo:"El grupo de WhatsApp es donde aviso de la fecha y el lugar, y donde se puede compartir lo que surja. Se puede estar solo leyendo, sin contestar nunca.",
@@ -344,15 +356,17 @@ const T = {
   p2:"This space has a calm rhythm, respectful of what each person wants and needs, and the method is simple: we meet, we choose a theme, offered in different ways so that everyone finds their own starting point, and we write with a tea, a coffee, a glass of wine or whatever feels right. At the end, whoever wants to can share what they wrote, part of it or all of it, though it is not compulsory, only a possibility: no one comments on anyone's text, we simply applaud when each reading ends, and everything spoken or read here stays private and confidential.",
   p3:"This is a horizontal proposal, not a workshop and not a therapy group, an initiative to build a mothers' network by sharing writing and its expressive, creative and therapeutic power, and you do not need to have ever written before.",
   h2practico:"Practical details",
-  dtCuando:"When", ddCuando:"To be voted on in the WhatsApp group.",
-  dtDonde:"Where", ddDonde:BAR+" That is where the first one was. If it changes, it is announced in the group.",
-  dtDura:"How long", ddDura:"Between 60 and 75 minutes.",
+  dtCuando:"When", ddCuando:"Saturday 19 December, 11:00 to 12:30.",
+  h2ritual:"This time, a ritual to close the year",
+  pritual:"The third gathering is a special one: we devote it to closing the year with the <em>Ritual desde adentro</em>, the ritual from within, a practice that weaves together writing and photography to look back at what we have lived and let it go. No previous knowledge is needed, of writing or of photography. It is on Saturday 19 December, from 11:00 to 12:30.",
+  dtDonde:"Where", ddDonde:"In Tortosa. The place is announced in the WhatsApp group.",
+  dtDura:"How long", ddDura:"An hour and a half.",
   dtCuesta:"Cost", ddCuesta:"Free. Everyone pays for their own drink.",
   dtTraer:"What to bring", ddTraer:"A notebook and something to write with.",
   dtHijos:"Children", ddHijos:"The place is fine for bringing them along, if you need to.",
   dtLenguas:"Languages", ddLenguas:"We write and read in Catalan, Spanish or English.",
   h2fechas:"The date",
-  pfechas:"We are now calling the third gathering. The date is voted on in the WhatsApp group: join and tick the days that suit you.",
+  pfechas:"The third gathering is on Saturday 19 December, from 11:00 to 12:30. Everything else is in the WhatsApp group: the place and anything worth knowing before you come.",
   d5:"Wednesday 14/10", h5:"17:30 to 18:30",
   d1:"Wednesday 7/10", d2:"Thursday 8/10", d3:"Wednesday 14/10", d4:"Thursday 15/10",
   pgrupo:"The WhatsApp group is where I announce the date and the place, and where anything that comes up gets shared. Reading only is completely fine.",
