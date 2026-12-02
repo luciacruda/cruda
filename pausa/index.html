@@ -156,9 +156,15 @@ $("form").addEventListener("submit", function(ev){
   d.append("fields[last_name]", porque);
   d.append("ml-submit", "1");
   d.append("anticsrf", "true");
-  fetch(ML_FORM, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:d.toString()})
-    .then(listo)
-    .catch(function(){ b.disabled = false; $("error").textContent = "No se pudo enviar. Probá de nuevo en un rato."; });
+  var fallo = function(t){ b.disabled = false; $("error").textContent = t || "No se pudo enviar. Probá de nuevo en un rato."; };
+  fetch(ML_FORM, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:d.toString()})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      if(j && j.success){ listo(); return; }
+      var e = j && j.errors && j.errors.fields;
+      fallo(e && e.email ? "Revisá el email." : null);
+    })
+    .catch(function(){ fallo(); });
 });
 </script>
 </body>
