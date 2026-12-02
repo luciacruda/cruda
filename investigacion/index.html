@@ -75,9 +75,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--tomate)}
 footer{text-align:center;margin-top:24px}
 footer img{width:70px;height:auto;opacity:.9}
 footer span{display:block;font-family:var(--letra);text-transform:uppercase;font-size:64px;line-height:.5;margin-top:8px}
+
+.inicio{position:absolute;top:18px;left:22px;z-index:5;font-family:var(--letra);text-transform:uppercase;font-size:44px;line-height:.5;color:#FBF6F0;text-decoration:none;padding-top:8px}
+.inicio:hover{color:var(--tomate)}
+footer a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+<a class="inicio" href="/" aria-label="Volver a CRUDA">Cruda</a>
 <header>
   <h1><span class="l">La obra</span><span class="l">en el cotidiano</span></h1>
   <p class="sub">investigación fotográfica</p>
@@ -168,7 +173,7 @@ footer span{display:block;font-family:var(--letra);text-transform:uppercase;font
     </div>
   </section>
 
-  <footer><img src="../img/osa.png" alt=""><span>Cruda</span></footer>
+  <footer><a href="/" aria-label="Volver a CRUDA"><img src="../img/osa.png" alt=""><span>Cruda</span></a></footer>
 </main>
 
 <script>
