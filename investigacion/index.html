@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Investigación fotográfica · CRUDA</title>
+<meta name="description" content="Dos espacios de investigación fotográfica: el laboratorio de oráculo y la clínica de obra.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Cruda';src:url('../fonts/Cruda.ttf') format('truetype');font-display:swap}
+:root{--masa:#EEDFD1;--tinta:#0D0707;--lapiz:#5E524C;--linea:#CDBBA8;--tomate:#E63B22;
+  --texto:'Courier Prime','Courier New',monospace;--letra:'Cruda','Courier Prime',monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{background:var(--masa)}
+body{color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.8;padding:0 0 96px;overflow-x:hidden}
+main{padding:0 20px;max-width:520px;margin:0 auto}
+:focus-visible{outline:1.5px solid var(--tinta);outline-offset:4px}
+a{color:var(--tinta);text-underline-offset:3px}
+
+header{position:relative;text-align:center;padding:0 20px;min-height:78vh;max-height:820px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#2a2118 url("quemada.jpg") center/cover;color:#FBF6F0;margin-bottom:88px}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,7,7,.18),rgba(13,7,7,.42))}
+header>*{position:relative}
+header .sub2{color:rgba(251,246,240,.85)}
+header .indice a{color:#FBF6F0}
+header .indice a:hover{color:var(--tomate)}
+h1{font-family:var(--letra);font-weight:normal;text-transform:uppercase;font-size:clamp(72px,22vw,140px);line-height:.62;letter-spacing:.02em}
+h1 span.l{display:block;white-space:nowrap}
+h1 .para{display:block;font-size:.4em;letter-spacing:.14em;margin-top:.55em}
+.raya{display:block;width:34px;height:1px;background:rgba(251,246,240,.6);margin:34px auto 0}
+.sub{font-style:italic;font-size:clamp(19px,2vw,22px);margin-top:clamp(40px,5vw,56px);line-height:1.5}
+.sub2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--lapiz);margin-top:6px}
+.dos{margin-top:28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,246,240,.75)}
+.indice{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;margin-top:16px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.indice li{padding:4px 22px}
+.indice li+li{border-left:1px solid rgba(251,246,240,.5)}
+.indice small{display:block;font-size:11px;letter-spacing:.2em;opacity:.7;margin-bottom:2px}
+@media (max-width:520px){.indice li{padding:4px 14px;font-size:13px}}
+.indice a{text-decoration:none;transition:color .2s}
+.indice a:hover{color:var(--tomate)}
+
+section{margin-bottom:72px}
+section p+p{margin-top:18px}
+h2{font-family:var(--texto);font-weight:700;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--tomate);margin-bottom:20px}
+.nombre{font-family:var(--letra);text-transform:uppercase;font-weight:normal;font-size:clamp(70px,18vw,104px);line-height:.5;margin:0 0 34px}
+.numero{font-size:13px;letter-spacing:.2em;color:var(--lapiz);margin-bottom:14px}
+.pausa{display:block;width:28px;height:1px;background:var(--linea);margin:0 auto 72px}
+.cuando{list-style:none;margin-top:22px;border-top:1px solid var(--linea);padding-top:18px}
+.cuando li+li{margin-top:6px}
+.cuando b{font-weight:700}
+.ac{position:relative}
+.ac::after{content:"";position:absolute;left:.1em;top:.1em;width:.18em;border-top:.06em solid currentColor;border-radius:1px;transform:rotate(-58deg)}
+.pendiente{background:#F6E6A8;padding:0 4px}
+
+form{display:grid;gap:26px}
+label.campo{display:grid;gap:2px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lapiz)}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:17px;letter-spacing:0;text-transform:none;color:var(--tinta);background:transparent;border:none;border-bottom:1px solid var(--tinta);padding:8px 0;width:100%;border-radius:0}
+textarea{min-height:130px;resize:vertical;line-height:1.6;border:1px solid var(--tinta);padding:10px 12px;margin-top:8px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--tomate)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:var(--lapiz)}
+.consent input{margin-top:5px;accent-color:var(--tinta)}
+.boton{font:inherit;background:transparent;color:var(--tinta);border:1px solid var(--tinta);padding:11px 26px;cursor:pointer;justify-self:start;letter-spacing:.06em}
+.boton:hover{background:var(--tinta);color:var(--masa)}
+.boton:disabled{opacity:.5;cursor:default}
+.error{color:var(--tomate);font-size:14px;min-height:1em}
+.nota{font-size:14px;line-height:1.7;color:var(--lapiz)}
+
+footer{text-align:center;margin-top:24px}
+footer img{width:70px;height:auto;opacity:.9}
+footer span{display:block;font-family:var(--letra);text-transform:uppercase;font-size:64px;line-height:.5;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="l">La obra</span><span class="l">en el cotidiano</span></h1>
+  <p class="sub">investigación fotográfica</p>
+  <span class="raya"></span>
+  <p class="dos">dos espacios</p>
+  <ul class="indice">
+    <li><a href="#oraculo"><small>un laboratorio</small>Oráculo</a></li>
+    <li><a href="#clinica"><small>una clínica</small>De obra</a></li>
+  </ul>
+</header>
+
+<main>
+
+  <section>
+    <p>Desde que soy madre, mi práctica fotográfica cambió de lugar. Se mudó a la mesa de la cocina, al rato de la siesta, a la luz que entra por la ventana mientras pasa todo lo demás. Durante un tiempo creí que eso era haberme quedado sin obra, y con los años fui entendiendo que la obra estaba ahí, desplegada en el cotidiano, y que lo que me faltaba era aprender a mirarla.</p>
+    <p>De esa pregunta nacen estos dos espacios, abiertos a madres y a quienes no lo son, a cualquiera que sospeche que su obra también está ahí, en lo que vive todos los días. Los pienso como lugares de investigación compartida, donde cada una trae su vida tal como está y lo que aparece alimenta también mi propia investigación sobre la mirada, el cotidiano y la maternidad.</p>
+  </section>
+
+  <span class="pausa"></span>
+
+  <section id="oraculo">
+    <p class="numero">01</p>
+    <p class="nombre">Laboratorio</p>
+    <h2>de oráculo fotográfico, en grupo</h2>
+    <p>Desde el canal es mi oráculo fotográfico: veintiuna cartas con imágenes mías, cada una con un mensaje y una pregunta. Con el tiempo descubrí que lo más rico pasa cuando alguien saca una carta y empieza a contar lo que ve en ella, porque ahí la imagen se vuelve espejo de lo propio.</p>
+    <p>Este laboratorio es para investigar eso juntas. Cada encuentro empieza con un rato de conversación para ver cómo llegamos y qué traemos. Después sacamos una carta y nos quedamos con las impresiones que despierta, la imagen y el mensaje, hasta llegar a la pregunta que más me interesa: cómo se vincula eso con la obra de cada una. Antes de despedirnos, cada una define una micro tarea para el encuentro siguiente, algo pequeño que quepa en las tres semanas que hay hasta volver a vernos.</p>
+    <ul class="cuando">
+      <li><b>Formato:</b> grupo, encuentros online.</li>
+      <li><b>Cuándo:</b> un encuentro cada tres semanas, de finales de enero a julio.</li>
+      <li><b>Plazas:</b> limitadas.</li>
+    </ul>
+  </section>
+
+  <span class="pausa"></span>
+
+  <section id="clinica">
+    <p class="numero">02</p>
+    <p class="nombre">Obra</p>
+    <h2>Clínica de obra, uno a uno</h2>
+    <p>La clínica de obra es un formato del mundo del arte: alguien trae su trabajo y lo miramos con atención para ver qué está buscando y hacia dónde puede ir. Yo la abro a quien fotografía desde su propia vida, porque para mí la obra ya existe aunque todavía no tenga nombre. Está en las fotos del móvil, en lo que se repite, en los rincones de la casa que fotografiás sin darte cuenta.</p>
+    <p>Podés traer un archivo, una carpeta, una idea, o venir con las manos vacías. Lo que hacemos juntas es mirar: ordenar lo que ya hay, encontrar el hilo y darle un lugar. Lo que miramos es la obra, y lo que tu mirada viene buscando.</p>
+    <ul class="cuando">
+      <li><b>Formato:</b> sesiones uno a uno, online o en persona en Terres de l'Ebre.</li>
+      <li><b>Plazas:</b> una online, una en persona.</li>
+    </ul>
+  </section>
+
+  <span class="pausa"></span>
+
+  <section id="intercambio">
+    <h2>El intercambio</h2>
+    <p>Los dos espacios son abiertos y no tienen precio. Lo que pido a cambio es un compromiso de presencia y de cooperación, porque necesito documentar el proceso para mi investigación: lo que conversamos, lo que aparece en las cartas, las imágenes que van surgiendo.</p>
+    <p>A quienes se postulen les paso por escrito cómo es ese acuerdo, qué documento y para qué, y nada se muestra ni se comparte sin permiso.</p>
+  </section>
+
+  <span class="pausa"></span>
+
+  <section id="sumarse">
+    <h2>Para postularte</h2>
+    <p style="margin-bottom:48px">Escribime y contame un poco de vos. Respondé con lo primero que te venga, sin pensarlo demasiado.</p>
+    <form id="form" novalidate>
+      <label class="campo">Tu nombre<input type="text" id="nombre" maxlength="60" autocomplete="given-name" required></label>
+      <label class="campo">Tu email<input type="email" id="mail" autocomplete="email" required></label>
+      <label class="campo">Qué espacio te llama
+        <select id="espacio">
+          <option value="Laboratorio de oráculo">Laboratorio de oráculo</option>
+          <option value="Clínica de obra">Clínica de obra</option>
+          <option value="Los dos">Los dos</option>
+        </select>
+      </label>
+      <label class="campo" id="modalidad-campo" hidden>Cómo preferís la clínica
+        <select id="modalidad">
+          <option value="Online">Online</option>
+          <option value="En persona, Terres de l'Ebre">En persona, en Terres de l'Ebre</option>
+        </select>
+      </label>
+      <label class="campo">¿Qué estás mirando últimamente?<textarea id="mirando" maxlength="2000" required></textarea></label>
+      <label class="campo">¿Por qué querés unirte?<textarea id="porque" maxlength="2000" required></textarea></label>
+      <label class="campo">¿Qué disponibilidad tenés? Días y horarios que te van bien<textarea id="disponibilidad" maxlength="600" required style="min-height:80px"></textarea></label>
+      <label class="campo">¿Dónde vivís?<input type="text" id="donde" maxlength="120" required></label>
+      <label class="consent"><input type="checkbox" id="acepto"> Acepto recibir los correos de CRUDA. Puedo darme de baja cuando quiera.</label>
+      <button class="boton" type="submit">Postularme</button>
+      <p class="error" id="error" role="status"></p>
+    </form>
+    <div id="listo" hidden>
+      <p>Gracias. Tus respuestas me llegaron.</p>
+      <p>Durante el mes de enero comunicaré los resultados.</p>
+    </div>
+  </section>
+
+  <footer><img src="../img/osa.png" alt=""><span>Cruda</span></footer>
+</main>
+
+<script>
+// formulario de Kit "Investigación" (10272863). Campos personalizados que tienen que existir en Kit:
+// espacio, modalidad, que_miras, por_que_unirte, disponibilidad, donde_vivis
+var KIT_FORM = "https://app.kit.com/forms/10272863/subscriptions";
+// postulaciones por correo con FormSubmit. Cuando esté activado, cambiar el email por el código que da FormSubmit
+var POSTULACIONES = "https://formsubmit.co/ajax/luciacruda@proton.me";
+var $ = function(id){ return document.getElementById(id); };
+var verModalidad = function(){ $("modalidad-campo").hidden = $("espacio").value === "Laboratorio de oráculo"; };
+$("espacio").addEventListener("change", verModalidad);
+verModalidad();
+$("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var nombre = $("nombre").value.trim(), mail = $("mail").value.trim(), mirando = $("mirando").value.trim();
+  var faltan = ["porque","disponibilidad","donde"].some(function(id){ return !$(id).value.trim(); });
+  if(!nombre || !mirando || faltan){ $("error").textContent = "Escribí tu nombre y respondé todas las preguntas."; return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ $("error").textContent = "Revisá el email."; return; }
+  if(!$("acepto").checked){ $("error").textContent = "Para postularte necesito que marques la casilla."; return; }
+  $("error").textContent = "";
+  var b = $("form").querySelector("button"); b.disabled = true;
+  var listo = function(){ $("form").hidden = true; $("listo").hidden = false; };
+  var falla = function(){ b.disabled = false; $("error").textContent = "No se pudo enviar. Probá de nuevo en un rato."; };
+  var r = {
+    "Nombre": nombre,
+    "Email": mail,
+    "Espacio": $("espacio").value,
+    "Modalidad": $("modalidad-campo").hidden ? "" : $("modalidad").value,
+    "¿Qué estás mirando últimamente?": mirando,
+    "¿Por qué querés unirte?": $("porque").value.trim(),
+    "Disponibilidad": $("disponibilidad").value.trim(),
+    "Dónde vive": $("donde").value.trim()
+  };
+  // 1) la postulación llega como correo (FormSubmit), aunque la persona ya esté en Kit
+  var post = {};
+  for (var k in r) post[k] = r[k];
+  post._subject = "Postulación: " + r["Espacio"] + " (" + nombre + ")";
+  post._replyto = mail;
+  post._template = "box";
+  post._captcha = "false";
+  fetch(POSTULACIONES, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(post)})
+    // FormSubmit a veces responde "needs activation" aunque el correo llega: se da por enviado si el servidor contesta bien
+    .then(function(res){ if(res.ok){ listo(); } else { falla(); } })
+    .catch(falla);
+  // 2) además entra a la lista de Kit, con sus respuestas
+  var d = new URLSearchParams();
+  d.append("email_address", mail);
+  d.append("first_name", nombre);
+  d.append("fields[espacio]", r["Espacio"]);
+  d.append("fields[modalidad]", r["Modalidad"]);
+  d.append("fields[que_miras]", mirando);
+  d.append("fields[por_que_unirte]", r["¿Por qué querés unirte?"]);
+  d.append("fields[disponibilidad]", r["Disponibilidad"]);
+  d.append("fields[donde_vivis]", r["Dónde vive"]);
+  fetch(KIT_FORM, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:d.toString()}).catch(function(){});
+});
+</script>
+</body>
+</html>
