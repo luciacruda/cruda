@@ -1,56 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRUDA</title>
-  <meta name="description" content="cruda.eu está en mantenimiento.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>CRUDA</title>
+<meta name="description" content="Procesos lentos para una vida más viva.">
+<meta property="og:title" content="CRUDA">
+<meta property="og:description" content="Procesos lentos para una vida más viva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XTXCXZJYFR"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-XTXCXZJYFR");</script>
+<style>
+@font-face{font-family:'Cruda';src:url('fonts/Cruda.ttf') format('truetype');font-display:swap}
+:root{--masa:#EEDFD1;--tinta:#0D0707;--lapiz:#5E524C;--linea:#CDBBA8;--tomate:#E63B22;
+  --texto:'Courier Prime','Courier New',monospace;--letra:'Cruda','Courier Prime',monospace;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--masa);min-height:100%}
+body{color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.6;display:flex;justify-content:center}
+main{width:100%;max-width:440px;padding:56px 22px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:100vh}
+:focus-visible{outline:1.5px solid var(--tinta);outline-offset:4px}
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XTXCXZJYFR"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-XTXCXZJYFR");
-  </script>
+.osa{width:112px;display:block}
+h1{font-family:var(--letra);font-weight:normal;text-transform:uppercase;font-size:118px;line-height:.42;margin-top:14px}
+.lema{font-style:italic;color:var(--lapiz);margin-top:26px;font-size:16px}
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+nav{width:100%;margin-top:48px;display:grid;gap:16px}
+nav a{display:block;text-decoration:none;color:var(--tinta);border:1.5px solid var(--tinta);background:#F6EDE3;padding:20px 18px 18px;transition:background .2s,color .2s}
+nav a:hover{background:var(--tinta);color:var(--masa)}
+nav a:hover small{color:var(--linea)}
+nav b{display:block;font-family:var(--letra);font-weight:normal;text-transform:uppercase;font-size:66px;line-height:.5;padding-top:6px}
+nav small{display:block;font-size:13px;letter-spacing:.06em;color:var(--lapiz);margin-top:14px}
+nav .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+nav .par b{font-size:46px}
 
-    body {
-      font-family: 'Courier Prime', monospace;
-      color: #424141;
-      background-color: #fbf4df;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 32px;
-    }
-
-    p {
-      font-size: 17px;
-      line-height: 2;
-    }
-
-    a {
-      color: #424141;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover { opacity: 0.6; }
-  </style>
+footer{margin-top:auto;padding-top:56px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--lapiz)}
+footer a{color:inherit}
+@media (max-width:380px){nav .par{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <p>
-    Web en mantenimiento.<br>
-    <a href="https://cruda.substack.com" target="_blank" rel="noopener">cruda.substack.com</a>
-  </p>
+<main>
+  <img class="osa" src="img/osa.png" alt="">
+  <h1>Cruda</h1>
+  <p class="lema">procesos lentos para una vida más viva</p>
+
+  <nav>
+    <a href="pausa/"><b>Pausa</b><small>retiro digital · desde el 20 dic</small></a>
+    <div class="par">
+      <a href="investigacion/#clinica"><b>Clinica</b><small>de obra, 1:1</small></a>
+      <a href="investigacion/#oraculo"><b>Laboratorio oraculo</b><small>en grupo</small></a>
+    </div>
+    <a href="https://cruda.substack.com" target="_blank" rel="noopener"><b>Substack</b><small>adentro · afuera</small></a>
+  </nav>
+
+  <footer>cruda.eu</footer>
+</main>
 </body>
 </html>
